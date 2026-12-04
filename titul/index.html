@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titul varag‘i — Slayd Ol</title>
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg-f: #f4f5f9; --surface-f: #ffffff; --fg-f: #10131a; --muted-f: #5d6576; --accent-f: #2f6bff; --accent-fg-f: #ffffff;
+    --bg: var(--tg-theme-secondary-bg-color, var(--bg-f));
+    --surface: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, var(--surface-f)));
+    --fg: var(--tg-theme-text-color, var(--fg-f));
+    --muted: var(--tg-theme-hint-color, var(--muted-f));
+    --accent: var(--tg-theme-button-color, var(--accent-f));
+    --accent-fg: var(--tg-theme-button-text-color, var(--accent-fg-f));
+    --line: color-mix(in srgb, var(--fg) 12%, transparent);
+    --field: color-mix(in srgb, var(--fg) 4%, var(--surface));
+    --r: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg-f: #0e1117; --surface-f: #171b23; --fg-f: #eef1f6; --muted-f: #98a1b3; --accent-f: #5b8cff; }
+  }
+  :root[data-theme="dark"] { --bg-f: #0e1117; --surface-f: #171b23; --fg-f: #eef1f6; --muted-f: #98a1b3; --accent-f: #5b8cff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font: 16px/1.45 -apple-system, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    padding: 0 0 calc(96px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 18px 0 6px; }
+  h1 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0; }
+  .card { background: var(--surface); border-radius: var(--r); padding: 14px 14px 4px; margin: 12px 0; border: 1px solid var(--line); }
+  .card h2 { font-size: 13px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .f { margin: 0 0 12px; }
+  input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--fg);
+    font: inherit; font-size: 16px; padding: 11px 12px; min-height: 46px; display: block; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  @media (max-width: 380px) { .row { grid-template-columns: minmax(0, 1fr); } }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .bar button { width: 100%; max-width: 560px; display: block; margin: 0 auto; min-height: 48px; border: 0; border-radius: 12px;
+    background: var(--accent); color: var(--accent-fg); font: 600 16px/1 inherit; font-family: inherit; cursor: pointer; }
+  .bar button:disabled { opacity: .45; cursor: default; }
+  .tg .bar { display: none; }
+  .out { text-align: center; color: var(--muted); padding: 40px 0; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="h1">Titul varag‘i</h1>
+    <p class="lead" id="lead">Muqovaga yoziladigan ma’lumotlar. Bo‘sh qoldirilgan qator muqovaga chiqmaydi.</p>
+  </header>
+  <form id="f" autocomplete="on">
+    <div class="card">
+      <h2 id="g1">Topshiruvchi</h2>
+      <div class="f"><label for="name" id="l_name">Ism-familiya</label>
+        <input id="name" name="name" maxlength="120" placeholder="Aliyev Vali" autocomplete="name"></div>
+      <div class="f"><label for="group" id="l_group">Guruh / kurs</label>
+        <input id="group" name="group" maxlength="60" placeholder="M-21, 2-kurs"></div>
+    </div>
+    <div class="card">
+      <h2 id="g2">Qabul qiluvchi</h2>
+      <div class="f"><label for="teacher" id="l_teacher">O‘qituvchi ism-familiyasi</label>
+        <input id="teacher" name="teacher" maxlength="160" placeholder="Karimova N."></div>
+    </div>
+    <div class="card">
+      <h2 id="g3">Muassasa</h2>
+      <div class="f"><label for="org" id="l_org">Oliygoh</label>
+        <input id="org" name="org" maxlength="160" placeholder="TDIU"></div>
+      <div class="row">
+        <div class="f" id="fac_box"><label for="faculty" id="l_faculty">Fakultet / kafedra</label>
+          <input id="faculty" name="faculty" maxlength="160" placeholder="Iqtisodiyot"></div>
+        <div class="f"><label for="city" id="l_city">Shahar</label>
+          <input id="city" name="city" maxlength="40" placeholder="Toshkent"></div>
+      </div>
+      <p class="hint" id="h_org">Muassasa keyingi taqdimotlarda o‘zi qo‘yiladi. Ismlar esa har safar alohida so‘raladi.</p>
+    </div>
+  </form>
+  <div class="out" id="out"></div>
+</div>
+<div class="bar"><button id="save" type="button">Saqlash</button></div>
+<script>
+(() => {
+  const tg = window.Telegram && Telegram.WebApp;
+  const inTg = !!(tg && tg.platform && tg.platform !== "unknown");   // reply tugmadan ochilganda initData bo'sh bo'ladi
+  const q = new URLSearchParams(location.search);
+  const RU = q.get("lang") === "ru";
+  const aud = q.get("aud") || "uni";
+  const school = aud === "school" || aud === "primary";
+  const L = RU ? {
+    h1: "Титульный лист", lead: "Данные для обложки. Пустые строки на обложку не попадут.",
+    g1: "Выполнил(а)", g2: "Принял(а)", g3: "Учебное заведение", name: "Фамилия и имя",
+    group: school ? "Класс" : "Группа / курс", teacher: "ФИО преподавателя", org: school ? "Школа" : "Вуз / колледж",
+    faculty: "Факультет / кафедра", city: "Город",
+    hint: "Учебное заведение подставится в следующих презентациях. Имена спрашиваются каждый раз.",
+    save: "Сохранить", empty: "Заполните хотя бы одно поле.", outside: "Откройте эту форму кнопкой в боте @slaydol_bot.",
+  } : {
+    h1: "Titul varag‘i", lead: "Muqovaga yoziladigan ma’lumotlar. Bo‘sh qoldirilgan qator muqovaga chiqmaydi.",
+    g1: "Topshiruvchi", g2: "Qabul qiluvchi", g3: "Muassasa", name: "Ism-familiya",
+    group: school ? "Sinf" : "Guruh / kurs", teacher: "O‘qituvchi ism-familiyasi", org: school ? "Maktab" : "Oliygoh / kollej",
+    faculty: "Fakultet / kafedra", city: "Shahar",
+    hint: "Muassasa keyingi taqdimotlarda o‘zi qo‘yiladi. Ismlar esa har safar alohida so‘raladi.",
+    save: "Saqlash", empty: "Kamida bitta qatorni to‘ldiring.", outside: "Bu formani @slaydol_bot ichidagi tugma orqali oching.",
+  };
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = RU ? "ru" : "uz";
+  $("h1").textContent = L.h1; $("lead").textContent = L.lead;
+  ["g1", "g2", "g3"].forEach(k => $(k).textContent = L[k]);
+  ["name", "group", "teacher", "org", "faculty", "city"].forEach(k => $("l_" + k).textContent = L[k]);
+  $("h_org").textContent = L.hint; $("save").textContent = L.save;
+  if (school) { $("fac_box").style.display = "none"; $("group").placeholder = "7-A"; $("org").placeholder = RU ? "Школа №110" : "110-maktab"; }
+  // Faqat muassasa eslab qolinadi (ismlar har buyurtmada qayta so'raladi — loyiha qarori)
+  const KEY = "slaydol_titul_org";
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+    ["org", "faculty", "city"].forEach(k => { if (s[k]) $(k).value = s[k]; });
+  } catch (e) { /* xotira yo'q — bo'sh forma */ }
+
+  const val = k => $(k).value.replace(/\s+/g, " ").trim();
+  function payload() {
+    return { t: "titul", name: val("name"), group: val("group"), teacher: val("teacher"), org: val("org"),
+             faculty: school ? "" : val("faculty"), city: val("city") };
+  }
+  function filled(p) { return ["name", "group", "teacher", "org", "faculty", "city"].some(k => p[k]); }
+  function submit() {
+    const p = payload();
+    if (!filled(p)) { if (tg && tg.showAlert) tg.showAlert(L.empty); else alertBox(L.empty); return; }
+    try { localStorage.setItem(KEY, JSON.stringify({ org: p.org, faculty: p.faculty, city: p.city })); } catch (e) { /* ixtiyoriy */ }
+    if (inTg && tg.sendData) {
+      tg.sendData(JSON.stringify(p));     // reply tugmadan ochilgan Mini App — bot web_app_data oladi va oyna yopiladi
+    } else {
+      alertBox(L.outside);
+    }
+  }
+  function alertBox(t) { const o = $("out"); o.textContent = t; o.style.display = "block"; }
+  $("save").addEventListener("click", submit);
+  $("f").addEventListener("submit", e => { e.preventDefault(); submit(); });
+  if (inTg) {
+    document.documentElement.classList.add("tg");
+    tg.ready(); tg.expand();
+    tg.MainButton.setText(L.save); tg.MainButton.show(); tg.MainButton.onClick(submit);
+  }
+})();
+</script>
+</body>
+</html>
